@@ -7,7 +7,101 @@
 <link rel="stylesheet" href="https://mzqxxvttokekvgsjbror.supabase.co/storage/v1/object/public/lpq-app/style.css">
 </head>
 <body>
-<p style="font-family:sans-serif;padding:40px">Carregando o sistema…</p>
+<script>
+window.__errs = [];
+window.addEventListener('error', function(e){ window.__errs.push((e.message||'err')+' @ '+(e.filename||'')+':'+(e.lineno||0)); });
+window.addEventListener('unhandledrejection', function(e){ window.__errs.push('rejection: '+((e.reason&&(e.reason.message||e.reason))||'')); });
+</script>
+
+<!-- ================= LOGIN ================= -->
+<div id="login" class="login hidden">
+  <form class="login-card" id="login-form">
+    <div class="brand">
+      <div class="brand-mark">LPQ</div>
+      <div>
+        <h1>LPQ Intelligence</h1>
+        <p>Sistema de Gestão da Qualidade</p>
+      </div>
+    </div>
+
+    <label>E-mail
+      <input type="email" id="login-email" autocomplete="username" required placeholder="seu@email.com">
+    </label>
+    <label>Senha
+      <input type="password" id="login-pass" autocomplete="current-password" required placeholder="••••••••">
+    </label>
+    <button class="btn primary block" type="submit" id="login-btn">Entrar</button>
+    <p class="err" id="login-err"></p>
+    <p class="login-links">
+      <a href="#" id="link-forgot">Esqueci minha senha</a>
+    </p>
+
+    <div id="forgot-form" class="hidden" style="margin-top:12px">
+      <p class="hint" style="margin:0 0 8px">Informe o e-mail cadastrado. Você receberá um link para criar uma senha nova.</p>
+      <label>E-mail
+        <input type="email" id="forgot-email" placeholder="seu@email.com" required>
+      </label>
+      <button class="btn block" type="button" id="forgot-btn">Enviar link de recuperação</button>
+      <p class="msg" id="forgot-msg"></p>
+    </div>
+
+    <details class="login-config">
+      <summary>Conexão com o Supabase</summary>
+      <label>URL do projeto
+        <input type="text" id="cfg-url" placeholder="https://xxxx.supabase.co">
+      </label>
+      <label>Chave publicável (anon / publishable)
+        <input type="text" id="cfg-key" placeholder="sb_publishable_...">
+      </label>
+      <p class="hint">Já vem preenchido com o projeto LPQ Intelligence. Altere só se usar outro projeto.</p>
+    </details>
+  </form>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand small">
+      <div class="brand-mark">LPQ</div>
+      <div>
+        <strong>LPQ Intelligence</strong>
+        <span>Gestão da Qualidade</span>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#/dashboard" data-nav="dashboard"><span class="ico">📊</span> Painel</a>
+      <a href="#/documents" data-nav="documents"><span class="ico">📄</span> Documentos</a>
+      <a href="#/processes" data-nav="processes"><span class="ico">🔄</span> Processos</a>
+      <a href="#/nc" data-nav="nc"><span class="ico">⚠️</span> Não conformidades</a>
+      <a href="#/audits" data-nav="audits"><span class="ico">✔️</span> Auditorias / ISO</a>
+      <a href="#/kpis" data-nav="kpis"><span class="ico">📈</span> Indicadores</a>
+      <a href="#/training" data-nav="training"><span class="ico">🎓</span> Treinamentos</a>
+      <a href="#/alerts" data-nav="alerts"><span class="ico">🔔</span> Pendências <em id="nav-alerts-badge" class="badge-count hidden"></em></a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="org-pick">
+        <label>Organização</label>
+        <select id="org-select"></select>
+      </div>
+      <div class="user-box">
+        <div id="user-name" class="user-name"></div>
+        <div id="user-role" class="user-role"></div>
+        <button class="btn ghost tiny" id="changepass-btn" title="Trocar minha senha">Senha</button>
+        <button class="btn ghost tiny" id="logout-btn">Sair</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div id="view"></div>
+  </main>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<div id="modal-root"></div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="https://mzqxxvttokekvgsjbror.supabase.co/storage/v1/object/public/lpq-app/app.js"></script>
 </body>
