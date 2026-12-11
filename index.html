@@ -15,7 +15,7 @@ window.addEventListener('unhandledrejection', function(e){ window.__errs.push('r
 
 <!-- ================= LOGIN ================= -->
 <div id="login" class="login hidden">
-  <form class="login-card" id="login-form">
+  <div class="login-card">
     <div class="brand">
       <div class="brand-mark">LPQ</div>
       <div>
@@ -24,14 +24,17 @@ window.addEventListener('unhandledrejection', function(e){ window.__errs.push('r
       </div>
     </div>
 
-    <label>E-mail
-      <input type="email" id="login-email" autocomplete="username" required placeholder="seu@email.com">
-    </label>
-    <label>Senha
-      <input type="password" id="login-pass" autocomplete="current-password" required placeholder="••••••••">
-    </label>
-    <button class="btn primary block" type="submit" id="login-btn">Entrar</button>
-    <p class="err" id="login-err"></p>
+    <form id="login-form">
+      <label>E-mail
+        <input type="email" id="login-email" autocomplete="username" required placeholder="seu@email.com">
+      </label>
+      <label>Senha
+        <input type="password" id="login-pass" autocomplete="current-password" required placeholder="********">
+      </label>
+      <button class="btn primary block" type="submit" id="login-btn">Entrar</button>
+      <p class="err" id="login-err"></p>
+    </form>
+
     <p class="login-links">
       <a href="#" id="link-forgot">Esqueci minha senha</a>
     </p>
@@ -39,7 +42,7 @@ window.addEventListener('unhandledrejection', function(e){ window.__errs.push('r
     <div id="forgot-form" class="hidden" style="margin-top:12px">
       <p class="hint" style="margin:0 0 8px">Informe o e-mail cadastrado. Você receberá um link para criar uma senha nova.</p>
       <label>E-mail
-        <input type="email" id="forgot-email" placeholder="seu@email.com" required>
+        <input type="email" id="forgot-email" placeholder="seu@email.com">
       </label>
       <button class="btn block" type="button" id="forgot-btn">Enviar link de recuperação</button>
       <p class="msg" id="forgot-msg"></p>
@@ -55,7 +58,7 @@ window.addEventListener('unhandledrejection', function(e){ window.__errs.push('r
       </label>
       <p class="hint">Já vem preenchido com o projeto LPQ Intelligence. Altere só se usar outro projeto.</p>
     </details>
-  </form>
+  </div>
 </div>
 
 <!-- ================= APP ================= -->
